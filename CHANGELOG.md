@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 · ci(semgrep): keep the rule ids + severity next to the lock (`rules.ids`, as invoices-app #250)
+- `.semgrep/rules.ids`: `<pack> <id> <severity>` for every rule of the pinned pack (p/default 1074, sorted), ids only, no rule text (Semgrep Rules License). `rules.py update` writes it next to `rules.lock`, so the next upstream change shows in the update PR as added / removed / re-graded rules; `rules.py verify` refuses a `rules.ids` that does not match the pinned pack; `selftest` checks the list. `semgrep-rules-update.yml` stages it with the lock (Chat 1 2026-12-31 16:35, the second of the six games).
+
+## 2026-12-30 · ci(semgrep): pin `p/default` bd8d20d6 (upstream pack changed 29/12)
+- `.semgrep/rules.lock`: `p/default` 1106fd1b… → bd8d20d6… (Chat 1 2026-12-29 17:20; owner 30/12 for the six game repos).
+  Security failed at `rules.py verify` once the upstream pack changed; CI on the pack's update branch gave 0 findings.
+  Signed commit; the bot's unsigned branch commit does not enter.
+
 ## 2026-11-16 · fix: the second word-game site is gone from the school page (owner decision 16/11, DECISIONS §4)
 - `school-game/school.html`: every class panel lost its «🎮» section with the link to the external word-game site
   and its «▶ Παίξε τώρα!» button, plus that button's CSS colour. Each panel now holds one section (the stintaxi
